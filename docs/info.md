@@ -1,20 +1,58 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+PolyTrig is a TinyTapeout-compatible digital waveform synthesis core designed
+for compact ASIC implementation.
+
+The design generates multiple waveform types using lookup-table (LUT) based
+signal reconstruction techniques and phase manipulation methods.
+
+Supported waveform modes include:
+
+- Sine
+- Cosine
+- Tangent approximation
+- Cotangent approximation
+- Triangle
+- Sawtooth
+- Square wave
+- Rectified sine
+- NCO-style waveform generation
+
+The architecture uses quarter-wave LUT optimization to reduce memory usage
+while reconstructing complete waveforms through symmetry operations and phase
+transformations.
+
+Waveform selection and runtime configuration are controlled through the
+TinyTapeout input interface.
+
+---
 
 ## How to test
 
-Explain how to use your project
+The project includes a cocotb-based verification environment located in the
+`test` directory.
+
+Run RTL simulation using:
+
+```sh
+cd test
+make -B
+```
+
+Run gate-level simulation using:
+
+```sh
+make -B GATES=yes
+```
+
+Waveforms can be viewed using GTKWave:
+
+```sh
+gtkwave tb.fst tb.gtkw
+```
+
+---
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+No external hardware is required.
